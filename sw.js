@@ -3,7 +3,7 @@
    Dev-Safe Live Reload Engine + Zero-Fail Caching
 ========================================================= */
 
-const CACHE_VERSION = "beast-v17-audit-refresh";
+const CACHE_VERSION = "beast-v20-amoled-ui";
 const PRECACHE_ASSETS = [
     "./",
     "./index.html",

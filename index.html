@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    
-    <title>Beast Ascension — Training</title>
-    <meta name="description" content="A local-first training, progress, and nutrition log.">
-    <meta name="theme-color" content="#050608">
+
+    <title>Beast Ascension v2.0 — Training</title>
+    <meta name="description" content="AMOLED v2.0 training, RPG progression, lift analytics, and nutrition log.">
+    <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
-    
+
     <!-- PWA & Apple Web App Meta -->
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,27 +16,32 @@
     <meta name="apple-mobile-web-app-title" content="Beast Ascension">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
 
-    <!-- CSS Stylesheet -->
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="fitness-os.css">
-
 </head>
 <body>
     <a class="skip-link" href="#mainContent">Skip to content</a>
 
     <div class="app">
         <!-- =========================================
-             MOBILE HUD HEADER
+             MOBILE HUD HEADER (POWER LEVEL + TIER)
         ========================================= -->
         <header class="main-header">
             <div class="logo">
                 <span class="logo-beast">Beast</span>
                 <span class="logo-ascension">Ascension</span>
             </div>
-            
-            <div class="level-container">
-                <span class="level-label">TIER</span>
-                <span class="level-number" id="levelNumber">1</span>
+
+            <div class="hud-pills">
+                <div class="power-container" title="Live Power Level from tonnage, sessions & streak">
+                    <span class="hud-tag">PWR</span>
+                    <span class="power-number" id="powerLevelNumber">0</span>
+                </div>
+                <div class="level-container">
+                    <span class="level-label">TIER</span>
+                    <span class="level-number" id="levelNumber">1</span>
+                </div>
             </div>
         </header>
 
@@ -55,9 +60,34 @@
                 </div>
                 <div class="today-action-wrap">
                     <span class="today-status" id="todayStatus">UP NEXT</span>
-                <button class="primary-action" id="todayAction" type="button" onclick="startTodayWorkout()">Start today's workout</button>
-            </div>
+                    <button class="primary-action" id="todayAction" type="button" onclick="startTodayWorkout()">Start today's workout</button>
+                </div>
             </section>
+
+            <!-- LIVE ASCENSION & BOSS RAID SNAPSHOT -->
+            <section class="ascension-hud-card" aria-labelledby="ascensionHudTitle">
+                <div class="ascension-hud-top">
+                    <div>
+                        <span class="section-subtitle">ASCENSION STATUS</span>
+                        <h2 id="ascensionHudTitle"><span id="homeRankIcon">🥉</span> <span id="homeRankTitle">NOVICE BEAST</span></h2>
+                    </div>
+                    <div class="power-pill-lg">
+                        <span>POWER LEVEL</span>
+                        <strong id="homePowerLevel">0</strong>
+                    </div>
+                </div>
+                <div class="boss-raid-box" id="homeBossRaid">
+                    <div class="boss-raid-meta">
+                        <span id="bossRaidName">RAID TARGET: TITAN TONNAGE</span>
+                        <strong id="bossRaidHpText">HP 100%</strong>
+                    </div>
+                    <div class="boss-hp-track" role="progressbar" aria-label="Weekly Boss HP remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                        <div class="boss-hp-fill" id="bossRaidHpBar" style="width: 100%"></div>
+                    </div>
+                    <p class="boss-raid-sub" id="bossRaidSub">Log heavy working sets to drain boss HP.</p>
+                </div>
+            </section>
+
             <section class="home-snapshot" aria-labelledby="homeSnapshotTitle">
                 <div class="snapshot-heading">
                     <div>
@@ -87,6 +117,7 @@
                     </article>
                 </div>
             </section>
+
             <section class="training-insight" aria-labelledby="trainingInsightTitle">
                 <div class="insight-signal" aria-hidden="true"></div>
                 <div>
@@ -96,12 +127,13 @@
                 </div>
                 <button class="insight-action" type="button" onclick="showPage('progress')">Open progress <span aria-hidden="true">↗</span></button>
             </section>
+
             <section class="hero">
                 <div class="hero-content">
-                    <div class="hero-tag">TRAINING, BUILT AROUND YOU</div>
+                    <div class="hero-tag">AMOLED v2.0 • FOUR BEAST SYSTEM</div>
                     <h1 class="hero-title">Beast<br><span>Ascension</span></h1>
                     <p class="hero-description">
-                        A focused system for strength, speed, and steady progress.
+                        Upgraded compound strength, explosive velocity, grip brutality, and RPG rank progression.
                     </p>
                     <button class="hero-button" type="button" onclick="showPage('workout')">Browse training plans</button>
                 </div>
@@ -115,7 +147,9 @@
             <div class="page-heading">
                 <span class="section-subtitle">YOUR TRAINING</span>
                 <h1>Choose a session</h1>
-            </div>            <!-- TRAINING ENVIRONMENT SELECTOR -->
+            </div>
+
+            <!-- TRAINING ENVIRONMENT SELECTOR -->
             <section class="training-section" id="trainingSection">
                 <div class="section-header">
                     <div>
@@ -123,21 +157,21 @@
                         <h2 class="section-title">Choose a workout</h2>
                     </div>
                 </div>
-                
+
                 <div class="mode-selector">
                     <button class="mode-btn active" id="gymModeBtn" type="button" onclick="setTrainingMode('gym')">
                         <span class="mode-icon">🏋️</span>
                         <div>
                             <span class="mode-title">Gym</span>
-                            <span class="mode-description">Barbells, cables & heavy iron</span>
+                            <span class="mode-description">Barbells, cables &amp; heavy iron</span>
                         </div>
                     </button>
-                    
+
                     <button class="mode-btn" id="homeModeBtn" type="button" onclick="setTrainingMode('home')">
                         <span class="mode-icon">🏠</span>
                         <div>
                             <span class="mode-title">At home</span>
-                            <span class="mode-description">Bodyweight & pack workouts</span>
+                            <span class="mode-description">Bodyweight &amp; pack workouts</span>
                         </div>
                     </button>
                 </div>
@@ -147,7 +181,7 @@
             <section class="workouts-section" id="workoutSection">
                 <div class="section-header">
                     <div>
-                        <span class="section-subtitle">WEEKLY SYSTEM</span>
+                        <span class="section-subtitle">WEEKLY SYSTEM v2.0</span>
                         <h2 class="section-title">Training plan</h2>
                     </div>
                     <div class="section-badge">6 sessions</div>
@@ -164,7 +198,7 @@
                         <div class="card-content">
                             <span class="workout-category">MAX MASS + SKELETAL POWER</span>
                             <h3 class="workout-name">TITAN<br>STRENGTH</h3>
-                            <p class="workout-description">Dense compound barbell movements for unstoppable spinal, quad, and back thickness.</p>
+                            <p class="workout-description">Paused squats, incline &amp; flat bench drive, stiff-leg pulls, and heavy rowing for dense mass.</p>
                             <div class="workout-tags"><span>STRENGTH</span><span>HYPERTROPHY</span><span>DENSITY</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="gyomei">DEPLOY WORKOUT <span>⚡</span></button>
@@ -180,7 +214,7 @@
                         <div class="card-content">
                             <span class="workout-category">KINETIC DRIVE + HAND VELOCITY</span>
                             <h3 class="workout-name">DEMON<br>FISTS</h3>
-                            <p class="workout-description">Explosive upper pressing mechanics, shoulder deltoid capping, and rapid boxing combinations.</p>
+                            <p class="workout-description">Push press, weighted dips, explosive med-ball slams/passes, cable lateral burnouts, and combo rounds.</p>
                             <div class="workout-tags"><span>HAND SPEED</span><span>DRIVE</span><span>EXPLOSIVE</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="akaza">DEPLOY WORKOUT <span>👊</span></button>
@@ -196,7 +230,7 @@
                         <div class="card-content">
                             <span class="workout-category">FAST-TWITCH + ATHLETICISM</span>
                             <h3 class="workout-name">HEAVENLY<br>SPEED</h3>
-                            <p class="workout-description">Maximum velocity sprints, elastic tendon plyometrics, and functional torso deceleration.</p>
+                            <p class="workout-description">Depth jumps, split squat jumps, flying sprints, anti-rotation core, and reactive agility.</p>
                             <div class="workout-tags"><span>ACCELERATION</span><span>AGILITY</span><span>REFLEX</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="toji">DEPLOY WORKOUT <span>⚡</span></button>
@@ -212,7 +246,7 @@
                         <div class="card-content">
                             <span class="workout-category">RAW BRUTALITY + CRUSH GRIP</span>
                             <h3 class="workout-name">MONSTER<br>POWER</h3>
-                            <p class="workout-description">Violent posterior chain pull strength, forearm tendon endurance, and combat conditioning.</p>
+                            <p class="workout-description">Rack/deficit deadlifts, weighted chest-to-bar pulls, heavy chest-supported rows, and crush holds.</p>
                             <div class="workout-tags"><span>CRUSH GRIP</span><span>DEADLIFT</span><span>SAVAGERY</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="baki">DEPLOY WORKOUT <span>🐉</span></button>
@@ -228,7 +262,7 @@
                         <div class="card-content">
                             <span class="workout-category">POWERBUILDING HYBRID</span>
                             <h3 class="workout-name">BEAST<br>ATHLETE</h3>
-                            <p class="workout-description">Synergy of pure high-load squats, presses, and athletic explosive jumps.</p>
+                            <p class="workout-description">Front squats, incline press clusters, pendulum/T-bar rows, plyo push-ups, and heavy carries.</p>
                             <div class="workout-tags"><span>STRENGTH</span><span>VELOCITY</span><span>FUNCTIONAL</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="fusion">DEPLOY WORKOUT <span>🔥</span></button>
@@ -244,7 +278,7 @@
                         <div class="card-content">
                             <span class="workout-category">PEAK ASCENSION CRUCIBLE</span>
                             <h3 class="workout-name">HYBRID<br>BEAST</h3>
-                            <p class="workout-description">The ultimate trial challenging muscular load, sprint output, and mental grit.</p>
+                            <p class="workout-description">Full-spectrum trial combining heavy squats, bench &amp; pull density, sprints, grip carries, and core.</p>
                             <div class="workout-tags"><span>FULL SPECTRUM</span><span>RESILIENCE</span><span>APEX</span></div>
                         </div>
                         <button class="start-button" type="button" data-workout-key="hybrid">DEPLOY CRUCIBLE <span>⚔️</span></button>
@@ -281,7 +315,7 @@
                     <select id="customWorkoutMode"><option value="gym">Gym</option><option value="home">At Home</option></select>
                     <div id="customPastePanel" hidden>
                         <label for="customWorkoutText">Paste your existing plan</label>
-                        <textarea id="customWorkoutText" rows="7" placeholder="Bench Press — 4 sets × 10 reps&#10;Push-ups — 3 sets × 15 reps&#10;Squats — 4 sets × 12 reps"></textarea>
+                        <textarea id="customWorkoutText" rows="7" placeholder="Paused Barbell Squat — 4 sets × 6 reps&#10;Weighted Dips — 4 sets × 8 reps&#10;Pendulum Row — 4 sets × 10 reps"></textarea>
                         <p class="custom-editor-help">Use one exercise per line. Example: Bench Press - 4 sets x 10 reps, 90 sec rest. Imported exercises can be edited before saving.</p>
                         <button type="button" id="parseCustomWorkout" class="custom-secondary-button">CONVERT PLAN</button>
                     </div>
@@ -293,8 +327,11 @@
                 <div class="custom-saved-heading"><h3>Your Saved Plans</h3><span id="customWorkoutCount">0 plans</span></div>
                 <div id="customSavedWorkouts" class="custom-saved-workouts"><p class="custom-empty-state">Your custom workouts will appear here.</p></div>
             </section>
-
         </section>
+
+        <!-- =========================================
+             PAGE 3: NUTRITION
+        ========================================= -->
         <section class="page" id="nutritionPage" aria-label="Nutrition">
             <div class="page-heading">
                 <span class="section-subtitle">DAILY INTAKE</span>
@@ -328,7 +365,7 @@
                 <h2 id="foodLogTitle">Log food</h2>
                 <p>Enter nutrition from your package or meal estimate.</p>
                 <form id="foodLogForm" class="nutrition-form food-log-form" onsubmit="addFoodEntry(event)">
-                    <label class="food-name-field">Food or meal<input id="foodName" type="text" maxlength="80" placeholder="e.g. Oatmeal and yogurt" required></label>
+                    <label class="food-name-field">Food or meal<input id="foodName" type="text" maxlength="80" placeholder="e.g. Oats, whey &amp; banana" required></label>
                     <label>Calories <span>kcal</span><input id="foodCalories" type="number" min="0" step="1" required></label>
                     <label>Protein <span>g</span><input id="foodProtein" type="number" min="0" step="0.1" required></label>
                     <label>Carbs <span>g</span><input id="foodCarbs" type="number" min="0" step="0.1" required></label>
@@ -342,11 +379,27 @@
                 <div id="foodLogList" class="food-log-list" aria-live="polite"></div>
             </section>
         </section>
+
+        <!-- =========================================
+             PAGE 4: PROGRESS & BOSS RAIDS
+        ========================================= -->
         <section class="page" id="progressPage" aria-label="Progress">
             <div class="page-heading">
                 <span class="section-subtitle">YOUR TRAINING</span>
-                <h1>Progress</h1>
+                <h1>Progress &amp; Raids</h1>
             </div>
+
+            <!-- COMPOUND BOSS MILESTONES -->
+            <section class="boss-milestones-panel" aria-labelledby="bossMilestonesTitle">
+                <div class="section-header">
+                    <div>
+                        <span class="section-subtitle">COMPOUND BOSSES</span>
+                        <h2 class="section-title" id="bossMilestonesTitle">Lift Boss HP</h2>
+                    </div>
+                    <span class="section-badge">RAID TRACKER</span>
+                </div>
+                <div id="bossMilestonesGrid" class="boss-milestones-grid"></div>
+            </section>
 
             <section class="weight-trend-panel" aria-labelledby="weightTrendTitle">
                 <div class="trend-heading">
@@ -481,8 +534,7 @@
                 </div>
             </section>
 
-
-                        <section class="rank-section">
+            <section class="rank-section">
                 <div class="rank-section-header">
                     <div>
                         <span class="section-subtitle">ASCENSION HIERARCHY</span>
@@ -576,12 +628,12 @@
         </section>
 
         <!-- =========================================
-             PAGE 4: CONTROL CENTER / SETTINGS
+             PAGE 5: CONTROL CENTER / SETTINGS
         ========================================= -->
         <section class="page" id="settingsPage" aria-label="Profile and settings">
             <div class="page-heading">
                 <span class="section-subtitle">YOUR PROFILE</span>
-                <h1>Profile & settings</h1>
+                <h1>Profile &amp; settings</h1>
             </div>
 
             <div class="settings-card" aria-label="Profile settings">
@@ -589,104 +641,49 @@
                     CURRENT BODYWEIGHT (KG)
                     <input type="number" id="userWeight" value="77" min="30" max="250" step="0.1">
                 </label>
-                
+
                 <label>
                     TARGET PHYSIQUE WEIGHT (KG)
                     <input type="number" id="targetWeight" value="90" min="30" max="250" step="0.1">
                 </label>
-                
+
                 <label>
                     DEFAULT PROTOCOL MODE
                     <select id="settingsTrainingMode">
                         <option value="gym">Gym Matrix (Full Equipment)</option>
-                        <option value="home">Field Protocol (Bodyweight & Weighted Pack)</option>
+                        <option value="home">Field Protocol (Bodyweight &amp; Weighted Pack)</option>
                     </select>
                 </label>
-                
+
                 <label class="sound-setting">
-                    TACTILE & ACOUSTIC TELEMETRY
+                    TACTILE &amp; ACOUSTIC TELEMETRY
                     <span class="sound-setting-row">
                         <input type="checkbox" id="soundEnabled" checked>
-                        <span>ENABLE POLYPHONIC AUDIO & HAPTICS</span>
+                        <span>ENABLE POLYPHONIC AUDIO &amp; HAPTICS</span>
                     </span>
                 </label>
-                
+
                 <button class="save-settings-button" type="button" onclick="saveSettings()">COMMIT SYSTEM CHANGES</button>
 
                 <div class="settings-danger-zone">
                     <span class="danger-title">FACTORY SYSTEM RESET</span>
                     <p>Wipe all active levels, history, tonnage telemetry, and start back at Tier 1.</p>
-                    <button class="danger-reset-btn" type="button" onclick="factoryResetApp()">WIPE ALL DATA & RESET</button>
+                    <button class="danger-reset-btn" type="button" onclick="factoryResetApp()">WIPE ALL DATA &amp; RESET</button>
                 </div>
             </div>
         </section>
         </main>
     </div>
 
-    <!-- BEAST ASCENSION — PRIVACY POLICY + TERMS -->
-<section class="legal-section" aria-labelledby="legalSectionTitle">
-  <div class="legal-section-heading">
-    <span class="section-subtitle">TRANSPARENCY & TRUST</span>
-    <h2 id="legalSectionTitle">Privacy & Terms</h2>
-    <p>Read how Beast Ascension handles your information and what to know before using its training tools.</p>
-  </div>
-  <details class="legal-card" id="privacyPolicy">
-    <summary><span class="legal-icon" aria-hidden="true">🔒</span><span class="legal-summary-copy"><strong>Privacy Policy</strong><small>What is stored and how to clear it</small></span><span class="legal-chevron" aria-hidden="true">＋</span></summary>
-    <div class="legal-body">
-      <p class="legal-updated">Last updated: 18 October 2026</p>
-      <h3>1. About this policy</h3>
-      <p>Beast Ascension is a workout, progress, and nutrition logging web app. This policy describes the current version. If future versions add accounts, analytics, advertising, cloud sync, or other services, this policy should be updated before those features are enabled.</p>
-      <h3>2. Information stored on your device</h3>
-      <p>The app uses your browser's local storage to save app data on the device and browser you use. This may include workout history, set weights and repetitions, workout drafts, progress and achievements, bodyweight and target weight, nutrition goals and food logs, custom workouts, training-mode choices, and app preferences.</p>
-      <p>This information is not automatically synced to another device or to a Beast Ascension account in the current version. Anyone with access to your unlocked device or browser profile may be able to access locally saved information.</p>
-      <h3>3. Network and hosting</h3>
-      <p>The app is published as a static website using GitHub Pages. When you visit the website, GitHub and network providers may process standard connection information, such as IP address, browser details, request time, and requested resources, under their own policies. The current app code does not intentionally send your workout or nutrition entries to a Beast Ascension server.</p>
-      <p>The website may load third-party resources, such as fonts, depending on the deployed version. Those providers may receive connection information when your browser requests their resources.</p>
-      <h3>4. Sharing and selling</h3>
-      <p>The current app has no in-app account or cloud-sharing feature. It does not intentionally sell your locally stored workout or nutrition entries. If you export a backup or share screenshots, files, or your device, you control what you disclose.</p>
-      <h3>5. Your choices and deletion</h3>
-      <p>You can use the app's available reset control to remove core workout, progress, and nutrition records. Some settings may remain. To remove all app data stored by this website, use your browser's site-data controls for this website; this may also remove saved drafts and preferences. Export or back up any information you want to keep before resetting or clearing site data.</p>
-      <h3>6. Children and sensitive information</h3>
-      <p>Beast Ascension is a general fitness tool, not designed to collect information from children. Do not enter information you do not want stored on your device. Workout and bodyweight entries can be personal; protect access to your device.</p>
-      <h3>7. Changes and contact</h3>
-      <p>This policy may change as features change. The latest version should be published with the app. Privacy contact: <strong>add your preferred contact email before public release</strong>.</p>
-    </div>
-  </details>
-  <details class="legal-card" id="termsConditions">
-    <summary><span class="legal-icon" aria-hidden="true">📄</span><span class="legal-summary-copy"><strong>Terms & Conditions</strong><small>Rules and important disclaimers</small></span><span class="legal-chevron" aria-hidden="true">＋</span></summary>
-    <div class="legal-body">
-      <p class="legal-updated">Last updated: 18 October 2026</p>
-      <h3>1. Acceptance and use</h3>
-      <p>By accessing or using Beast Ascension, you agree to these terms. If you do not agree, stop using the app. You are responsible for using the app lawfully and for keeping access to your device and any exported backups secure.</p>
-      <h3>2. Fitness and health disclaimer</h3>
-      <p>Beast Ascension is for general fitness tracking and informational purposes only. It is not medical advice, diagnosis, treatment, or a substitute for a qualified healthcare professional. Exercise involves risk. Choose loads and activities appropriate to your ability, use proper technique, warm up, and stop if you feel pain, dizziness, chest discomfort, or unusual shortness of breath. Seek professional medical advice before beginning or changing a training program if you have a health concern.</p>
-      <h3>3. Nutrition and progress estimates</h3>
-      <p>Workout recommendations, calorie or nutrition entries, volume, streaks, levels, and progress displays may be estimates or depend on what you enter. They are not guaranteed to be accurate and should not be relied on as medical or dietary advice.</p>
-      <h3>4. Your entries and backups</h3>
-      <p>You are responsible for the accuracy and appropriateness of information you enter. Keep your own backups of important data. Browser storage can be cleared, corrupted, unavailable, or lost when you change devices or browsers. The current version does not guarantee cloud backup or synchronization.</p>
-      <h3>5. Availability and changes</h3>
-      <p>The app is provided on an “as available” basis. Features may change, be interrupted, or stop working; we do not guarantee uninterrupted service, error-free operation, or permanent data retention. Keep your device and browser updated.</p>
-      <h3>6. Intellectual property and acceptable use</h3>
-      <p>Do not misuse the app, attempt to disrupt its operation, or misrepresent its source. App branding, code, and original design elements may be protected by applicable intellectual-property laws. Third-party names, artwork, fonts, or resources remain subject to their respective rights and licences; do not assume every asset is free to reuse or redistribute.</p>
-      <h3>7. Liability</h3>
-      <p>To the extent permitted by applicable law, the app creator is not responsible for injury, loss of data, or indirect damages arising from use of the app. Nothing in these terms excludes liability that cannot legally be excluded under applicable law.</p>
-      <h3>8. Changes and contact</h3>
-      <p>These terms may be updated when the app changes. Continued use after an updated version is published means you accept the updated terms to the extent permitted by law. Terms contact: <strong>add your preferred contact email before public release</strong>.</p>
-    </div>
-  </details>
-  <p class="legal-note">These notices describe the current local-first version of the app and are a practical starting point, not legal advice. Review them for your location and business plans before public distribution.</p>
-</section>
-
-
     <!-- =========================================
-             SLIDING NATIVE BOTTOM SHEET HUD
+         SLIDING NATIVE BOTTOM SHEET HUD
     ========================================= -->
     <div class="workout-modal" id="workoutModal" aria-hidden="true">
         <div class="modal-overlay" onclick="closeWorkout()" aria-hidden="true"></div>
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" tabindex="-1">
             <div class="modal-handle"></div>
             <button class="modal-close" type="button" onclick="closeWorkout()" aria-label="Close modal">×</button>
-            
+
             <div class="modal-character-image" id="modalCharacterImage"></div>
             <span class="modal-owner" id="modalOwner">BEAST</span>
             <h2 id="modalTitle">WORKOUT</h2>
@@ -726,7 +723,7 @@
         <div class="intel-content" role="dialog" aria-modal="true" aria-labelledby="intelModalTitle" tabindex="-1">
             <div class="modal-handle"></div>
             <button class="intel-close" type="button" onclick="closeExerciseIntel()" aria-label="Close intel">×</button>
-            
+
             <div class="intel-tag">BIOMECHANICAL PROTOCOL</div>
             <h2 id="intelModalTitle">EXERCISE INTEL</h2>
 
@@ -737,7 +734,7 @@
                 </div>
 
                 <div class="intel-block">
-                    <span class="intel-label">⚡ DAILY LIFE & ATHLETIC BENEFIT</span>
+                    <span class="intel-label">⚡ DAILY LIFE &amp; ATHLETIC BENEFIT</span>
                     <p id="intelDailyLife"></p>
                 </div>
 
@@ -747,7 +744,7 @@
                 </div>
 
                 <div class="intel-block">
-                    <span class="intel-label">📖 EXECUTION & FORM CUES</span>
+                    <span class="intel-label">📖 EXECUTION &amp; FORM CUES</span>
                     <ol id="intelHowTo" class="intel-steps"></ol>
                 </div>
             </div>
@@ -777,7 +774,6 @@
         </button>
     </nav>
 
-    <!-- CORE SCRIPT -->
     <script src="script.js"></script>
 </body>
 </html>
